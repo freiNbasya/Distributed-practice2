@@ -1,0 +1,22 @@
+If the Passes module were extracted into a separate microservice:
+
+ API of the module:
+
+ REST
+
+ Same operations as IPassesService exposed over HTTP 
+
+ Health endpoint for operations/debugging
+
+ Data it would own:
+
+ The Pass aggregate only: id, customerId, from, to 
+
+ Its own database/schema without no direct DB access from other services
+
+ How other modules would talk to it:
+
+ Main API calls the Passes service API when it needs to list passes or mark one expired
+
+
+

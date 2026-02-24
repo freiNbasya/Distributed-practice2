@@ -1,19 +1,15 @@
 namespace EvolutionaryArchitecture.Fitnet.Passes.GetAllPasses;
 
+using Application;
 using Passes;
-using Data.Database;
-using Microsoft.EntityFrameworkCore;
 
 internal static class GetAllPassesEndpoint
 {
     internal static void MapGetAllPasses(this IEndpointRouteBuilder app) =>
-        app.MapGet(PassesApiPaths.GetAll, async (PassesPersistence persistence, CancellationToken cancellationToken) =>
+        app.MapGet(PassesApiPaths.GetAll, async (IPassesService passesService, CancellationToken cancellationToken) =>
             {
-                var passes = await persistence.Passes
-                    .AsNoTracking()
-                    .Select(passes => PassDto.From(passes))
-                    .ToListAsync(cancellationToken);
-                var response = GetAllPassesResponse.Create(passes);
+                var result = await passesService.GetAllAsync(cancellationToken);
+                var response = GetAllPassesResponse.Create(result.Passes);
 
                 return Results.Ok(response);
             })

@@ -26,6 +26,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Fitnet\Fitnet.csproj" />
+      <ProjectReference Include="..\Modules\Passes\Passes\Passes.csproj" />
     </ItemGroup>
 
 </Project>

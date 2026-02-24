@@ -1,6 +1,7 @@
-namespace EvolutionaryArchitecture.Fitnet.Passes.Data.Database;
+namespace EvolutionaryArchitecture.Fitnet.Passes.Infrastructure;
 
 using Microsoft.EntityFrameworkCore;
+using EvolutionaryArchitecture.Fitnet.Passes.Domain;
 
 internal sealed class PassesPersistence(DbContextOptions<PassesPersistence> options) : DbContext(options)
 {

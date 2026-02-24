@@ -1,0 +1,39 @@
+I decided to pick Passes module
+
+What the module is responsible for
+
+Responsibilities:
+
+Storing passes: when a contract is signed in the Contracts module, this module reacts to the event and creates a new pass with a validity period for the customer
+
+Listing passes
+
+Pass lifecycle: Marking a pass as expired when it is no longer valid, for example after the end date or when the business decides to expire it. When a pass is marked expired, the module publishes an event so other parts of the system like Offers can react
+
+Publishing event: Emitting PassRegisteredEvent when a pass is created and PassExpiredEvent when a pass is marked expired, so other modules can integrate without direct references
+
+What it is not responsible for
+
+Preparing or signing contracts: that belongs to the Contracts module
+
+Creating or managing offers: that belongs to the Offers module
+
+Generating reports: that belongs to the Reports module
+
+Customer identity or contract terms: it receives a customer id and dates from events, it does not validate contract rules or manage customer data
+
+What data belongs to this module
+
+Pass: the only domain data owned by the module. It contains:
+
+Id: unique identifier of the pass
+
+CustomerId: reference to the customer
+
+From: start of the pass validity
+
+To: end of the pass validity
+
+Why this module is a good candidate
+
+Because passes is small and self contained module

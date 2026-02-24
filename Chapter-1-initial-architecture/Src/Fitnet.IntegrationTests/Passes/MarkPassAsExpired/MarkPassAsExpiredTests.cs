@@ -89,7 +89,7 @@ public sealed class MarkPassAsExpiredTests : IClassFixture<WebApplicationFactory
         return createdPass.Id;
     }
 
-    private async Task<PassDto?> CreatedPass(Guid customerId)
+    private async Task<global::EvolutionaryArchitecture.Fitnet.Passes.Application.PassDto?> CreatedPass(Guid customerId)
     {
         using var getAllPassesResponse = await _applicationHttpClient.GetAsync(PassesApiPaths.GetAll);
         var response = await getAllPassesResponse.Content.ReadFromJsonAsync<GetAllPassesResponse>();
