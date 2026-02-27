@@ -1,28 +1,22 @@
 namespace EvolutionaryArchitecture.Fitnet.Passes.Infrastructure;
 
 using Application;
+using Database;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 
 public static class PassesInfrastructureModule
 {
     public static IServiceCollection AddPassesInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddOptions<PassesPersistenceOptions>()
-            .Bind(configuration.GetSection(PassesPersistenceOptions.SectionName))
-            .ValidateDataAnnotations()
-            .ValidateOnStart();
-        services.AddDbContext<PassesPersistence>((serviceProvider, options) =>
-        {
-            var persistenceOptions = serviceProvider.GetRequiredService<IOptions<PassesPersistenceOptions>>();
-            var connectionString = persistenceOptions.Value.Passes;
-            options.UseNpgsql(connectionString);
-        });
+        services.AddDatabase(configuration);
 
         services.AddScoped<IPassRepository, PassRepository>();
+        services.AddScoped<IOutboxMessageStore, OutboxMessageStore>();
+        services.AddScoped<IOutboxMessageReader, OutboxMessageReader>();
+        services.AddScoped<ISagaStateStore, SagaStateStore>();
+        services.AddHostedService<OutboxProcessorBackgroundService>();
         services.AddScoped<RegisterPassService>();
         services.AddScoped<MarkPassAsExpiredService>();
         services.AddScoped<GetAllPassesService>();
@@ -33,9 +27,7 @@ public static class PassesInfrastructureModule
 
     public static IApplicationBuilder UsePassesInfrastructure(this IApplicationBuilder applicationBuilder)
     {
-        using var scope = applicationBuilder.ApplicationServices.CreateScope();
-        var context = scope.ServiceProvider.GetRequiredService<PassesPersistence>();
-        context.Database.EnsureCreated();
+        applicationBuilder.UseDatabase();
         return applicationBuilder;
     }
 }
